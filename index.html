@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>夕暮れと蒼穹 — 日式落日编辑手册</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Distinct typography for Display, Subheadings/JP, and Clean Body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600;700&family=Shippori+Mincho:wght@500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sunset: '#FF8A00',
+            dusk: '#0085B6',
+            paper: '#FAF7F2',
+            mist: '#EFF6F9',
+            ink: '#1A242B',
+            subink: '#536470'
+          },
+          fontFamily: {
+            display: ['"Shippori Mincho"', '"Noto Serif JP"', 'serif'],
+            serifjp: ['"Noto Serif JP"', 'serif'],
+            editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Noto Sans SC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --sunset-orange: #FF8A00;
+      --dusk-blue: #0085B6;
+      --paper-bg: #FAF7F2;
+      --ink-dark: #1A242B;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--paper-bg);
+      color: var(--ink-dark);
+    }
+
+    body {
+      font-family: 'Noto Sans SC', sans-serif;
+      background-color: var(--paper-bg);
+      color: var(--ink-dark);
+      overflow-x: hidden;
+    }
+
+    /* Subtle Japanese washi grain overlay */
+    .washi-grain {
+      background-image: radial-gradient(rgba(26, 36, 43, 0.035) 1px, transparent 0);
+      background-size: 18px 18px;
+    }
+
+    /* Distressed / Fractured Texture for Chinese & Japanese Headings */
+    .fractured-text {
+      position: relative;
+      display: inline-block;
+      filter: url(#distressed-texture);
+      text-shadow:
+        1.5px 1.5px 0px rgba(255, 138, 0, 0.16),
+        -1.5px -1px 0px rgba(0, 133, 182, 0.14);
+    }
+
+    .fractured-jp {
+      position: relative;
+      display: inline-block;
+      filter: url(#distressed-texture);
+      letter-spacing: 0.08em;
+    }
+
+    /* Postcard Line Frame inspired by Reference 2 (minimalist blue/orange borders, thin rules, magazine margins) */
+    .postcard-frame {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 133, 182, 0.28);
+      box-shadow:
+        10px 10px 0px rgba(0, 133, 182, 0.08),
+        0 14px 32px rgba(26, 36, 43, 0.05);
+    }
+
+    .postcard-frame::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(255, 138, 0, 0.35);
+      pointer-events: none;
+    }
+
+    .postcard-corner-accent {
+      position: relative;
+    }
+
+    .postcard-corner-accent::after {
+      content: '';
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      bottom: -1px;
+      right: -1px;
+      border-right: 2.5px solid #FF8A00;
+      border-bottom: 2.5px solid #FF8A00;
+      pointer-events: none;
+    }
+
+    /* Custom clean range slider for audio scrubber */
+    input[type='range'].sunset-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(0, 133, 182, 0.18);
+      outline: none;
+    }
+
+    input[type='range'].sunset-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #FF8A00;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    /* Smooth accordion transition */
+    .subnav-panel {
+      transition: max-height 0.28s ease, opacity 0.25s ease;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 133, 182, 0.3);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 138, 0, 0.6);
+    }
+  </style>
+</head>
+<body class="washi-grain min-h-screen flex flex-col">
+
+  <!-- SVG Filter for Fractured / Distressed Typography & Sunset Hero Fallback -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <filter id="distressed-texture" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.065 0.18"
+          numOctaves="4"
+          seed="19"
+          result="noise"
+        />
+        <feDisplacementMap
+          in="SourceGraphic"
+          in2="noise"
+          scale="2.6"
+          xChannelSelector="R"
+          yChannelSelector="G"
+          result="displaced"
+        />
+        <feComponentTransfer in="displaced" result="eroded">
+          <feFuncA type="discrete" tableValues="0 0.25 0.65 0.9 1 1" />
+        </feComponentTransfer>
+        <feMerge>
+          <feMergeNode in="eroded" />
+        </feMerge>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Toast / Status Notification Banner (replaces alert/confirm) -->
+  <div
+    id="toast-banner"
+    class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-[#1A242B] text-white px-4 py-3 shadow-xl border border-[#FF8A00]/50 text-xs sm:text-sm flex items-center gap-2.5"
+    role="status"
+    aria-live="polite"
+  >
+    <span class="inline-block w-2 h-2 rounded-full bg-[#FF8A00] shrink-0"></span>
+    <span id="toast-message">已保存更改</span>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal (replaces window.confirm) -->
+  <div
+    id="reset-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-xs p-4"
+  >
+    <div class="bg-[#FAF7F2] border border-[#0085B6]/30 rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+      <p class="font-editorial italic text-[#0085B6] text-sm">Reset Archive</p>
+      <h3 class="font-display text-lg font-bold text-[#1A242B] mt-1">恢复默认档案内容？</h3>
+      <p class="text-xs sm:text-sm text-[#536470] mt-2 leading-relaxed">
+        此操作将清空当前浏览器内已保存的文字、自定义图片、音频与增删条目，并恢复初始夕阳档案。
+      </p>
+      <div class="mt-5 flex justify-end gap-2.5">
+        <button
+          id="cancel-reset-btn"
+          type="button"
+          class="px-4 py-2 rounded-lg border border-[#1A242B]/20 text-xs sm:text-sm text-[#536470] hover:bg-black/5 transition cursor-pointer"
+        >
+          取消
+        </button>
+        <button
+          id="confirm-reset-btn"
+          type="button"
+          class="px-4 py-2 rounded-lg bg-[#FF8A00] text-white text-xs sm:text-sm font-medium hover:bg-[#e57a00] transition cursor-pointer"
+        >
+          确认恢复
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 1. OPENING FULL-BLEED SUNSET COVER (REF 1) ==================== -->
+  <header
+    id="top-cover"
+    class="relative w-full min-h-[92vh] flex flex-col justify-between overflow-hidden select-none"
+  >
+    <!-- Cover Background Image + Dynamic Sunset Cloud Canvas Fallback -->
+    <div class="absolute inset-0 z-0">
+      <img
+        id="cover-image"
+        src=""
+        alt="夕阳云层与电线剪影封面"
+        class="w-full h-full object-cover object-center transition-opacity duration-500"
+      />
+      <!-- Atmospheric Sunset Gradient & Vignette -->
+      <div
+        class="absolute inset-0"
+        style="
+          background:
+            linear-gradient(180deg, rgba(0, 133, 182, 0.36) 0%, rgba(0, 133, 182, 0.12) 38%, rgba(255, 138, 0, 0.24) 72%, rgba(16, 22, 28, 0.72) 100%);
+        "
+      ></div>
+    </div>
+
+    <!-- Top Minimalist Magazine Bar over Cover -->
+    <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 px-5 sm:px-10 pt-5 sm:pt-7 text-white">
+      <div class="flex items-center gap-3">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#FF8A00] shadow-sm"></span>
+        <span
+          class="font-editorial italic text-sm sm:text-base tracking-wide text-white/95 editable-field"
+          data-path="cover.issueTag"
+          contenteditable="false"
+        ></span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <label
+          for="cover-upload-input"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/30 text-xs sm:text-sm text-white transition cursor-pointer"
+        >
+          <span>更换封面图</span>
+          <input id="cover-upload-input" type="file" accept="image/*" class="hidden" />
+        </label>
+
+        <button
+          id="edit-mode-toggle"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FF8A00] hover:bg-[#f07e00] text-white text-xs sm:text-sm font-medium shadow-lg transition cursor-pointer"
+        >
+          <span id="edit-mode-label">开启自由编辑</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Center-Bottom Editorial Cover Typography -->
+    <div class="relative z-10 px-5 sm:px-12 pb-12 sm:pb-16 pt-20 max-w-5xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0085B6]/75 backdrop-blur-sm text-white/95 text-xs mb-4 border border-white/20">
+        <span
+          class="font-editorial italic editable-field"
+          data-path="cover.kicker"
+          contenteditable="false"
+        ></span>
+      </div>
+
+      <h1 class="text-white leading-tight">
+        <span
+          class="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-wide fractured-text editable-field block"
+          data-path="cover.titleZh"
+          contenteditable="false"
+        ></span>
+        <span
+          class="font-serifjp text-xl sm:text-3xl md:text-4xl font-semibold text-[#FFD29D] fractured-jp mt-2 block editable-field"
+          data-path="cover.titleJp"
+          contenteditable="false"
+        ></span>
+      </h1>
+
+      <p
+        class="mt-4 sm:mt-5 max-w-xl text-sm sm:text-base text-white/90 font-light leading-relaxed editable-field"
+        data-path="cover.subtitle"
+        contenteditable="false"
+      ></p>
+
+      <div class="mt-7 sm:mt-8 flex flex-wrap items-center gap-4">
+        <a
+          href="#workspace-main"
+          class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#FAF7F2] text-[#1A242B] hover:bg-white text-xs sm:text-sm font-medium shadow-xl transition"
+        >
+          <span>翻开夕阳手账</span>
+          <span class="text-[#FF8A00]">↓</span>
+        </a>
+        <span class="text-xs text-white/80 font-editorial italic">
+          Scroll to read &amp; customize
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. WORKSPACE: SIDEBAR + MAIN EDITORIAL SHEET ==================== -->
+  <div id="workspace-main" class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-8 py-8 sm:py-12">
+
+    <!-- Mobile Navigation Bar -->
+    <div class="lg:hidden mb-6 flex items-center justify-between bg-white/90 backdrop-blur-sm border border-[#0085B6]/20 rounded-2xl px-4 py-3 shadow-sm">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#0085B6]"></span>
+        <span class="font-display font-bold text-sm text-[#1A242B]">手账目录与档案</span>
+      </div>
+      <button
+        id="mobile-drawer-btn"
+        type="button"
+        class="px-3.5 py-1.5 rounded-xl bg-[#0085B6] text-white text-xs font-medium cursor-pointer"
+      >
+        打开侧边栏
+      </button>
+    </div>
+
+    <!-- Mobile Backdrop -->
+    <div
+      id="mobile-backdrop"
+      class="fixed inset-0 z-40 bg-black/40 hidden lg:hidden"
+    ></div>
+
+    <div class="flex flex-col lg:flex-row gap-7 lg:gap-10 items-start">
+
+      <!-- ==================== SIDEBAR NAVIGATION ==================== -->
+      <aside
+        id="sidebar-nav"
+        class="fixed lg:sticky top-0 lg:top-6 left-0 z-40 h-screen lg:h-auto w-[84vw] max-w-xs lg:w-80 xl:w-[340px] shrink-0 bg-[#FAF7F2] lg:bg-transparent border-r lg:border-r-0 border-[#0085B6]/20 p-5 lg:p-0 overflow-y-auto lg:overflow-visible -translate-x-full lg:translate-x-0 transition-transform duration-300"
+      >
+        <div class="postcard-frame rounded-2xl p-5 sm:p-6">
+          <!-- Mobile Close Button -->
+          <div class="flex lg:hidden items-center justify-between pb-3 mb-4 border-b border-[#0085B6]/15">
+            <span class="font-display font-bold text-sm text-[#0085B6]">索引导航</span>
+            <button
+              id="close-drawer-btn"
+              type="button"
+              class="text-xs px-2.5 py-1 rounded-md bg-[#1A242B]/10 text-[#1A242B] cursor-pointer"
+            >
+              关闭
+            </button>
+          </div>
+
+          <!-- Avatar & Character Header inside Sidebar -->
+          <div class="flex items-center gap-3.5 pb-5 border-b border-[#0085B6]/15">
+            <div class="relative group shrink-0">
+              <img
+                id="avatar-image"
+                src=""
+                alt="角色头像"
+                class="w-16 h-16 rounded-full object-cover border-2 border-[#FF8A00] shadow-sm"
+              />
+              <label
+                for="avatar-upload-input"
+                title="导入头像"
+                class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-[#0085B6] hover:bg-[#006f99] text-white text-[11px] flex items-center justify-center shadow cursor-pointer border border-white transition"
+              >
+                换
+                <input id="avatar-upload-input" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="font-editorial italic text-xs text-[#0085B6]">Profile Card</p>
+              <div
+                class="font-display font-bold text-base text-[#1A242B] truncate editable-field"
+                data-path="profile.name"
+                contenteditable="false"
+              ></div>
+              <div
+                class="text-xs text-[#536470] truncate editable-field"
+                data-path="profile.occupation"
+                contenteditable="false"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Nested Interactive Navigation Tree -->
+          <nav id="sidebar-tree" class="mt-4 space-y-2" aria-label="档案侧边栏导航">
+            <!-- Populated dynamically from state -->
+          </nav>
+
+          <!-- Bottom Utility Actions -->
+          <div class="mt-6 pt-4 border-t border-[#0085B6]/15 flex items-center justify-between gap-2">
+            <button
+              id="quick-edit-sidebar-btn"
+              type="button"
+              class="flex-1 py-2 px-3 rounded-xl bg-[#0085B6]/10 hover:bg-[#0085B6]/20 text-[#0085B6] text-xs font-medium transition cursor-pointer"
+            >
+              编辑模式开关
+            </button>
+            <button
+              id="open-reset-modal-btn"
+              type="button"
+              class="py-2 px-3 rounded-xl border border-[#FF8A00]/40 hover:bg-[#FF8A00]/10 text-[#FF8A00] text-xs font-medium transition cursor-pointer"
+            >
+              重置
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ==================== MAIN CONTENT AREA ==================== -->
+      <main class="flex-1 min-w-0 space-y-10 sm:space-y-14">
+
+        <!-- Top Editorial Header & Music Player Bar -->
+        <section class="postcard-frame postcard-corner-accent rounded-2xl p-5 sm:p-8">
+          <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-6">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 text-xs text-[#0085B6] font-editorial italic">
+                <span>Sunset &amp; Azure Monograph</span>
+                <span>•</span>
+                <span
+                  class="editable-field"
+                  data-path="journal.volumeLabel"
+                  contenteditable="false"
+                ></span>
+              </div>
+              <h2 class="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span
+                  class="font-display text-2xl sm:text-4xl font-bold text-[#1A242B] fractured-text editable-field"
+                  data-path="journal.mainTitleZh"
+                  contenteditable="false"
+                ></span>
+                <span
+                  class="font-serifjp text-base sm:text-xl text-[#0085B6] fractured-jp editable-field"
+                  data-path="journal.mainTitleJp"
+                  contenteditable="false"
+                ></span>
+              </h2>
+              <p
+                class="mt-2 text-xs sm:text-sm text-[#536470] max-w-2xl leading-relaxed editable-field"
+                data-path="journal.introText"
+                contenteditable="false"
+              ></p>
+            </div>
+
+            <!-- Music Import & Playback Deck -->
+            <div class="bg-[#EFF6F9] border border-[#0085B6]/25 rounded-2xl p-4 sm:p-5 w-full xl:w-[370px] shrink-0">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="min-w-0">
+                  <p class="font-editorial italic text-[11px] text-[#0085B6]">BGM / Soundscape</p>
+                  <p id="track-title-display" class="text-xs sm:text-sm font-medium text-[#1A242B] truncate">
+                    尚未导入音乐文件
+                  </p>
+                </div>
+                <label
+                  for="music-upload-input"
+                  class="shrink-0 px-3 py-1.5 rounded-full bg-[#FF8A00] hover:bg-[#e57b00] text-white text-xs font-medium shadow-xs transition cursor-pointer"
+                >
+                  导入音乐
+                  <input id="music-upload-input" type="file" accept="audio/*" class="hidden" />
+                </label>
+              </div>
+
+              <div class="flex items-center gap-3 mt-3">
+                <button
+                  id="play-pause-btn"
+                  type="button"
+                  class="w-9 h-9 rounded-full bg-[#0085B6] hover:bg-[#006f99] text-white flex items-center justify-center text-xs font-bold shrink-0 transition cursor-pointer"
+                  aria-label="播放或暂停音乐"
+                >
+                  ▶
+                </button>
+                <div class="flex-1 min-w-0">
+                  <input
+                    id="audio-scrubber"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="0"
+                    class="w-full sunset-slider"
+                  />
+                  <div class="flex justify-between text-[11px] text-[#536470] mt-1 font-editorial">
+                    <span id="audio-current-time">00:00</span>
+                    <span id="audio-duration">00:00</span>
+                  </div>
+                </div>
+              </div>
+              <audio id="bgm-audio" preload="metadata"></audio>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dynamic Sections Rendered from State -->
+        <div id="sections-container" class="space-y-12 sm:space-y-16">
+          <!-- Sections (个人信息, 属性, 技能, 背景故事, 随身物品) will render here -->
+        </div>
+
+        <!-- Photo Gallery / Postcard Album Section (Importable Pictures + Editable Captions + Add/Delete) -->
+        <section id="section-gallery" class="postcard-frame rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-wrap items-end justify-between gap-4 pb-5 border-b border-[#0085B6]/15">
+            <div>
+              <p class="font-editorial italic text-xs sm:text-sm text-[#FF8A00]">Postcard Gallery</p>
+              <h3 class="mt-0.5 flex flex-wrap items-baseline gap-2.5">
+                <span class="font-display text-xl sm:text-2xl font-bold text-[#1A242B] fractured-text">
+                  夕阳明信片相册
+                </span>
+                <span class="font-serifjp text-sm sm:text-base text-[#0085B6] fractured-jp">
+                  夕景ポストカード
+                </span>
+              </h3>
+            </div>
+            <button
+              id="add-gallery-card-btn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl bg-[#0085B6] hover:bg-[#006e98] text-white text-xs sm:text-sm font-medium transition cursor-pointer"
+            >
+              + 新增明信片栏
+            </button>
+          </div>
+
+          <div id="gallery-grid" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            <!-- Gallery cards rendered here -->
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Minimalist Editorial Footer -->
+  <footer class="mt-14 border-t border-[#0085B6]/15 bg-white/70 py-6 px-5 text-center text-xs text-[#536470]">
+    <p class="font-editorial italic text-[#0085B6] text-sm">
+      Between Cobalt Dusk and Amber Cloud — 夕暮れと蒼穹
+    </p>
+    <p class="mt-1">
+      所有文本、头像、封面、相册图片与增删条目均支持自由编辑与本地持久化存储（刷新或重新打开页面不会丢失）。
+    </p>
+  </footer>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. DEFAULT STATE & JAPANESE TRANSLATION DICTIONARY
+     * =========================================================================
+     */
+    const JP_GLOSSARY = {
+      // Top Sections
+      '个人信息': '個人情報',
+      '属性': '能力値・ステータス',
+      '技能': '探索・技能',
+      '背景故事': '背景・物語',
+      '随身物品': '携行品・所持品',
+
+      // Personal Info
+      '姓名': '名前',
+      '性别': '性別',
+      '职业': '職業',
+      '年龄': '年齢',
+      '住地': '居住地',
+
+      // Attributes
+      '力量': '筋力 (STR)',
+      '体质': '体力 (CON)',
+      '体型': '体格 (SIZ)',
+      '敏捷': '俊敏 (DEX)',
+      '外貌': '外見 (APP)',
+      '智力/灵感': '知性・霊感 (INT)',
+      '意志': '意志 (POW)',
+      '教育': '教育 (EDU)',
+      '幸运': '幸運 (LUCK)',
+
+      // Skills
+      '厨艺': '料理',
+      '计算机使用': 'コンピューター',
+      '斗殴': '格闘・組み打ち',
+      '锁匠': '鍵開け',
+      '心理学': '心理学',
+      '侦查': '目星・探索',
+      '潜行': '隠密',
+
+      // Backstory
+      '思想信念': '思想・信念',
+      '重要之人': '大切な人',
+      '意义非凡之地': '思い出の場所',
+      '特质': '特徴・気質',
+      '难言之隐': '秘密・言えぬ事情',
+      '经历': '経歴・出来事',
+
+      // Belongings
+      '头发': '髪飾り・髪留め',
+      '裤兜': 'ポケットの中身'
+    };
+
+    function inferJpLabel(zhLabel) {
+      const clean = (zhLabel || '').trim();
+      if (JP_GLOSSARY[clean]) return JP_GLOSSARY[clean];
+      for (const [k, v] of Object.entries(JP_GLOSSARY)) {
+        if (clean.includes(k)) return v;
+      }
+      return '夕景記録';
+    }
+
+    const DEFAULT_STATE = {
+      editMode: false,
+      activeSectionId: 'sec-personal',
+      cover: {
+        issueTag: 'VOL. 06 • TWILIGHT ARCHIVE',
+        kicker: '黄昏の余韻 • AFTERGLOW EDITION',
+        titleZh: '云端落日与电线上的风',
+        titleJp: '積乱雲と電線の夕暮れ',
+        subtitle:
+          '浅蓝天穹与橙色积云交融的片刻，电线停驻归鸟，远方屋舍渐次亮起灯火。点击右上角「开启自由编辑」即可改写每一行字句，或更换封面与头像。',
+        imageDataUrl: null
+      },
+      avatarDataUrl: null,
+      journal: {
+        volumeLabel: 'CHARACTER & SCENE NOTEBOOK',
+        mainTitleZh: '夕暮手账档案',
+        mainTitleJp: '夕暮れ手帖アーカイブ',
+        introText:
+          '左侧边栏可展开各级子导航并自由添加或删除条目；任意中文、日文与说明文字皆可随时编辑，图片与音乐导入后将自动保存在当前浏览器中。'
+      },
+      audio: {
+        trackName: '',
+        dataUrl: null
+      },
+      sections: [
+        {
+          id: 'sec-personal',
+          titleZh: '个人信息',
+          titleJp: '個人情報',
+          subtitle: '角色的基础身份与日常坐标',
+          items: [
+            { id: 'p-1', labelZh: '姓名', labelJp: '名前', value: '神崎 凛（Kanzaki Rin）', note: '习惯在黄昏时分散步' },
+            { id: 'p-2', labelZh: '性别', labelJp: '性別', value: '女 / 女性', note: '随性自然' },
+            { id: 'p-3', labelZh: '职业', labelJp: '職業', value: '独立插画师・胶片修复师', note: '白天整理旧底片，傍晚画云' },
+            { id: 'p-4', labelZh: '年龄', labelJp: '年齢', value: '24 歳', note: '晚春生人' },
+            { id: 'p-5', labelZh: '住地', labelJp: '居住地', value: '海风小镇・坂道二楼木屋', note: '窗外正对入海口与电线杆' }
+          ]
+        },
+        {
+          id: 'sec-attributes',
+          titleZh: '属性',
+          titleJp: '能力値・ステータス',
+          subtitle: '身体素质、感知敏锐度与心智状态',
+          items: [
+            { id: 'a-1', labelZh: '力量', labelJp: '筋力 (STR)', value: '55', note: '能轻松搬动装满画框与胶片的木箱' },
+            { id: 'a-2', labelZh: '体质', labelJp: '体力 (CON)', value: '65', note: '耐力尚可，熬夜赶稿后会喝热姜茶' },
+            { id: 'a-3', labelZh: '体型', labelJp: '体格 (SIZ)', value: '50', note: '身形轻巧修长' },
+            { id: 'a-4', labelZh: '敏捷', labelJp: '俊敏 (DEX)', value: '70', note: '手指灵活，适合精细描线与拆装胶片' },
+            { id: 'a-5', labelZh: '外貌', labelJp: '外見 (APP)', value: '75', note: '常带淡淡的橙色颜料痕迹与温和神情' },
+            { id: 'a-6', labelZh: '智力/灵感', labelJp: '知性・霊感 (INT)', value: '85', note: '对光影变化与细微情绪极其敏感' },
+            { id: 'a-7', labelZh: '意志', labelJp: '意志 (POW)', value: '72', note: '面对突发状况保持冷静克制' },
+            { id: 'a-8', labelZh: '教育', labelJp: '教育 (EDU)', value: '68', note: '艺术学院毕业，自学过基础机械与摄影' },
+            { id: 'a-9', labelZh: '幸运', labelJp: '幸運 (LUCK)', value: '60', note: '总能在落日前赶上最后一班电车' }
+          ]
+        },
+        {
+          id: 'sec-skills',
+          titleZh: '技能',
+          titleJp: '探索・技能',
+          subtitle: '日常技艺、观察直觉与行动技巧',
+          items: [
+            { id: 's-1', labelZh: '厨艺', labelJp: '料理', value: '70%', note: '拿手菜是柑橘炖鸡、味增汤与烤吐司' },
+            { id: 's-2', labelZh: '计算机使用', labelJp: 'コンピューター', value: '65%', note: '擅长色彩校准、数字归档与轻度脚本整理' },
+            { id: 's-3', labelZh: '斗殴', labelJp: '格闘・組み打ち', value: '40%', note: '并非好战之人，紧急时懂得拉开距离自保' },
+            { id: 's-4', labelZh: '锁匠', labelJp: '鍵開け', value: '45%', note: '曾向老钟表匠学过老式黄铜锁具的保养' },
+            { id: 's-5', labelZh: '心理学', labelJp: '心理学', value: '75%', note: '善于察觉他人语气停顿与未说出口的心事' },
+            { id: 's-6', labelZh: '侦查', labelJp: '目星・探索', value: '80%', note: '容易发现旧书页夹缝、巷弄招牌与天色异样' },
+            { id: 's-7', labelZh: '潜行', labelJp: '隠密', value: '62%', note: '穿软底帆布鞋走路几乎没有脚步声' }
+          ]
+        },
+        {
+          id: 'sec-backstory',
+          titleZh: '背景故事',
+          titleJp: '背景・物語',
+          subtitle: '信念脉络、羁绊记忆与未竟之约',
+          items: [
+            {
+              id: 'b-1',
+              labelZh: '思想信念',
+              labelJp: '思想・信念',
+              value: '短暂消逝的光影，也值得被温柔记住',
+              note: '哪怕落日会在几十分钟后沉入海平线，记录下的温度依然真实。'
+            },
+            {
+              id: 'b-2',
+              labelZh: '重要之人',
+              labelJp: '大切な人',
+              value: '经营旧书店的濑川先生',
+              note: '教会她辨认不同年份纸张的气味，也是第一位收藏她落日画作的人。'
+            },
+            {
+              id: 'b-3',
+              labelZh: '意义非凡之地',
+              labelJp: '思い出の場所',
+              value: '堤坝尽头的空地与交叉电线下方',
+              note: '夏末傍晚积云翻涌时，燕群会排成一串落在电线上。'
+            },
+            {
+              id: 'b-4',
+              labelZh: '特质',
+              labelJp: '特徴・気質',
+              value: '慢热、观察细致、收藏黄昏明信片',
+              note: '遇到喜欢的云彩会停下脚步拍一张或速写三分钟。'
+            },
+            {
+              id: 'b-5',
+              labelZh: '难言之隐',
+              labelJp: '秘密・言えぬ事情',
+              value: '抽屉深处有一卷未冲洗完的旧胶片',
+              note: '拍摄于某个起风的傍晚，一直没有鼓起勇气送去显影。'
+            },
+            {
+              id: 'b-6',
+              labelZh: '经历',
+              labelJp: '経歴・出来事',
+              value: '从喧嚣都市搬回海边小镇，开始独立创作',
+              note: '在蓝与橙交错的天空下，重新找回了作画与生活的节奏。'
+            }
+          ]
+        },
+        {
+          id: 'sec-belongings',
+          titleZh: '随身物品',
+          titleJp: '携行品・所持品',
+          subtitle: '贴身细节与口袋里的日常物件',
+          items: [
+            {
+              id: 'i-1',
+              labelZh: '头发',
+              labelJp: '髪飾り・髪留め',
+              value: '浅蓝色亚麻发带与一枚细黄铜发夹',
+              note: '海风吹起长发时用来固定鬓角，不勒头皮。'
+            },
+            {
+              id: 'i-2',
+              labelZh: '裤兜',
+              labelJp: 'ポケットの中身',
+              value: '折叠手帕、一枚旧硬币、半块橘子糖与微型速写卡',
+              note: '随时可以记下灵光一闪的句子或小图。'
+            }
+          ]
+        }
+      ],
+      gallery: [
+        {
+          id: 'g-1',
+          titleZh: '积云与归鸟',
+          titleJp: '積乱雲と渡り鳥',
+          caption: '浅蓝高空托起橘金色积云，电线上的小鸟排成安静的五线谱。',
+          imageDataUrl: null
+        },
+        {
+          id: 'g-2',
+          titleZh: '明信片留白',
+          titleJp: '余白のポストカード',
+          caption: '参考明信片简约线条边框设计，可导入你喜欢的照片并自由书写文字。',
+          imageDataUrl: null
+        }
+      ]
+    };
+
+    /**
+     * =========================================================================
+     * 2. INDEXEDDB + MEMORY PERSISTENCE ENGINE
+     *    Stores full state (including large images & audio files) reliably so
+     *    reopening/refreshing the page never reverts imported images or edits.
+     * =========================================================================
+     */
+    const DB_NAME = 'SunsetAtelierDB_v1';
+    const STORE_NAME = 'atelier_state';
+    const STATE_KEY = 'current_state';
+
+    let appState = structuredClone(DEFAULT_STATE);
+    let idbInstance = null;
+
+    function openAtelierDB() {
+      return new Promise((resolve) => {
+        if (!('indexedDB' in window)) {
+          resolve(null);
+          return;
+        }
+        try {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = (event) => {
+            const db = event.target.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              db.createObjectStore(STORE_NAME);
+            }
+          };
+          req.onsuccess = () => {
+            idbInstance = req.result;
+            resolve(idbInstance);
+          };
+          req.onerror = () => resolve(null);
+        } catch {
+          resolve(null);
+        }
+      });
+    }
+
+    async function loadPersistedState() {
+      const db = idbInstance || (await openAtelierDB());
+      if (!db) return null;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const store = tx.objectStore(STORE_NAME);
+          const getReq = store.get(STATE_KEY);
+          getReq.onsuccess = () => resolve(getReq.result || null);
+          getReq.onerror = () => resolve(null);
+        } catch {
+          resolve(null);
+        }
+      });
+    }
+
+    async function savePersistedState() {
+      const db = idbInstance || (await openAtelierDB());
+      if (!db) return;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          const store = tx.objectStore(STORE_NAME);
+          store.put(appState, STATE_KEY);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch {
+          resolve(false);
+        }
+      });
+    }
+
+    async function clearPersistedState() {
+      const db = idbInstance || (await openAtelierDB());
+      if (!db) return;
+      return new Promise((resolve) => {
+        try {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          const store = tx.objectStore(STORE_NAME);
+          store.delete(STATE_KEY);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch {
+          resolve(false);
+        }
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 3. PROCEDURAL ARTWORK GENERATORS (REF 1 SUNSET COVER & REF 2 AVATAR)
+     *    Uses Canvas data URLs when no custom image is uploaded yet. Once the
+     *    user uploads an image, it persists in IndexedDB across reloads.
+     * =========================================================================
+     */
+    function generateSunsetCoverDataUrl() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1200;
+      canvas.height = 1600;
+      const ctx = canvas.getContext('2d');
+
+      // Sky gradient: deep dusk blue (#0085B6 -> #073B56) into warm sunset amber (#FF8A00)
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      skyGrad.addColorStop(0.0, '#072E45');
+      skyGrad.addColorStop(0.28, '#0085B6');
+      skyGrad.addColorStop(0.58, '#4CA6C4');
+      skyGrad.addColorStop(0.76, '#FF9E2C');
+      skyGrad.addColorStop(0.92, '#FF8A00');
+      skyGrad.addColorStop(1.0, '#1B181A');
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Warm radial sun glow behind towering cumulus cloud
+      const sunGlow = ctx.createRadialGradient(640, 760, 40, 640, 760, 560);
+      sunGlow.addColorStop(0, 'rgba(255, 245, 214, 0.95)');
+      sunGlow.addColorStop(0.35, 'rgba(255, 168, 46, 0.65)');
+      sunGlow.addColorStop(1, 'rgba(255, 138, 0, 0)');
+      ctx.fillStyle = sunGlow;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Towering Cumulus Cloud puffs (inspired by Reference 1)
+      const puffs = [
+        [620, 460, 175, '#FFF5E4'],
+        [490, 560, 150, '#FFE4BE'],
+        [750, 550, 155, '#FFE8C8'],
+        [410, 700, 145, '#FFB85C'],
+        [580, 670, 185, '#FFF1D6'],
+        [770, 690, 160, '#FFAE42'],
+        [330, 840, 135, '#E37A3F'],
+        [510, 820, 175, '#FF9B38'],
+        [710, 830, 180, '#FF8A00'],
+        [890, 850, 140, '#C8643B'],
+        [440, 990, 165, '#8A4B38'],
+        [650, 980, 195, '#B85B35'],
+        [840, 1000, 155, '#6D3E35']
+      ];
+      puffs.forEach(([x, y, r, color]) => {
+        const g = ctx.createRadialGradient(x - r * 0.2, y - r * 0.25, r * 0.1, x, y, r);
+        g.addColorStop(0, color);
+        g.addColorStop(1, 'rgba(38, 28, 34, 0.12)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Silhouetted birds soaring near right side of cloud
+      ctx.strokeStyle = '#181C20';
+      ctx.lineWidth = 3;
+      const birds = [
+        [860, 560, 10], [920, 610, 9], [970, 585, 8], [1030, 640, 11],
+        [940, 690, 8], [1010, 725, 9], [1080, 760, 7], [980, 795, 8]
+      ];
+      birds.forEach(([bx, by, s]) => {
+        ctx.beginPath();
+        ctx.moveTo(bx - s, by - s * 0.4);
+        ctx.quadraticCurveTo(bx - s * 0.4, by - s * 1.1, bx, by);
+        ctx.quadraticCurveTo(bx + s * 0.4, by - s * 1.1, bx + s, by - s * 0.4);
+        ctx.stroke();
+      });
+
+      // Crossing power lines across lower sky
+      ctx.strokeStyle = 'rgba(18, 20, 24, 0.85)';
+      ctx.lineWidth = 3;
+      const lines = [
+        [0, 1040, 600, 1110, 1200, 1070],
+        [0, 1075, 620, 1145, 1200, 1110],
+        [0, 1190, 580, 1125, 1200, 1165]
+      ];
+      lines.forEach(([x0, y0, cx, cy, x1, y1]) => {
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.quadraticCurveTo(cx, cy, x1, y1);
+        ctx.stroke();
+      });
+
+      // Little birds perched along the wires
+      ctx.fillStyle = '#14171A';
+      for (let i = 1; i <= 18; i++) {
+        const t = i / 19;
+        const x = (1 - t) * (1 - t) * 0 + 2 * (1 - t) * t * 600 + t * t * 1200;
+        const y = (1 - t) * (1 - t) * 1040 + 2 * (1 - t) * t * 1110 + t * t * 1070;
+        ctx.beginPath();
+        ctx.arc(x, y - 5, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillRect(x - 2, y - 2, 4, 3);
+      }
+
+      // Silhouette houses & trees at bottom
+      ctx.fillStyle = '#111418';
+      ctx.fillRect(0, 1360, canvas.width, 240);
+      const houses = [
+        [110, 1300, 120, 70],
+        [250, 1315, 95, 55],
+        [760, 1305, 130, 65]
+      ];
+      houses.forEach(([hx, hy, hw, hh]) => {
+        ctx.fillRect(hx, hy, hw, hh);
+        ctx.beginPath();
+        ctx.moveTo(hx - 12, hy);
+        ctx.lineTo(hx + hw / 2, hy - 28);
+        ctx.lineTo(hx + hw + 12, hy);
+        ctx.closePath();
+        ctx.fill();
+      });
+
+      return canvas.toDataURL('image/jpeg', 0.88);
+    }
+
+    function generateDefaultAvatarDataUrl() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 240;
+      canvas.height = 240;
+      const ctx = canvas.getContext('2d');
+
+      const g = ctx.createLinearGradient(0, 0, 240, 240);
+      g.addColorStop(0, '#0085B6');
+      g.addColorStop(0.6, '#7BC4DC');
+      g.addColorStop(1, '#FF8A00');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 240, 240);
+
+      // Minimalist sun disc
+      ctx.fillStyle = 'rgba(255, 248, 231, 0.85)';
+      ctx.beginPath();
+      ctx.arc(155, 82, 34, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Minimalist silhouette figure
+      ctx.fillStyle = '#1A242B';
+      ctx.beginPath();
+      ctx.arc(120, 102, 28, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(120, 185, 54, 42, 0, Math.PI, 0, false);
+      ctx.fill();
+
+      return canvas.toDataURL('image/png');
+    }
+
+    /**
+     * =========================================================================
+     * 4. UI HELPERS & TOAST SYSTEM
+     * =========================================================================
+     */
+    let toastTimer = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const textEl = document.getElementById('toast-message');
+      if (!banner || !textEl) return;
+      textEl.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2400);
+    }
+
+    function getByPath(obj, pathStr) {
+      return pathStr.split('.').reduce((acc, key) => (acc ? acc[key] : undefined), obj);
+    }
+
+    function setByPath(obj, pathStr, val) {
+      const parts = pathStr.split('.');
+      let curr = obj;
+      for (let i = 0; i < parts.length - 1; i++) {
+        if (!curr[parts[i]]) curr[parts[i]] = {};
+        curr = curr[parts[i]];
+      }
+      curr[parts[parts.length - 1]] = val;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /**
+     * =========================================================================
+     * 5. RENDERING ENGINE (COVER, SIDEBAR TREE, SECTIONS, GALLERY, AUDIO)
+     * =========================================================================
+     */
+    function renderAll() {
+      renderCoverAndStaticFields();
+      renderSidebarTree();
+      renderSections();
+      renderGallery();
+      syncEditModeAttributes();
+    }
+
+    function renderCoverAndStaticFields() {
+      const coverImg = document.getElementById('cover-image');
+      if (coverImg) {
+        coverImg.src = appState.cover.imageDataUrl || generateSunsetCoverDataUrl();
+      }
+
+      const avatarImg = document.getElementById('avatar-image');
+      if (avatarImg) {
+        avatarImg.src = appState.avatarDataUrl || generateDefaultAvatarDataUrl();
+      }
+
+      document.querySelectorAll('.editable-field[data-path]').forEach((el) => {
+        const path = el.getAttribute('data-path');
+        const val = getByPath(appState, path);
+        if (typeof val === 'string' && el.textContent !== val) {
+          el.textContent = val;
+        }
+      });
+
+      const trackDisplay = document.getElementById('track-title-display');
+      const audioEl = document.getElementById('bgm-audio');
+      if (appState.audio?.dataUrl) {
+        if (trackDisplay) trackDisplay.textContent = appState.audio.trackName || '已导入音频曲目';
+        if (audioEl && audioEl.src !== appState.audio.dataUrl) {
+          audioEl.src = appState.audio.dataUrl;
+        }
+      } else if (trackDisplay) {
+        trackDisplay.textContent = '尚未导入音乐文件';
+      }
+    }
+
+    function renderSidebarTree() {
+      const treeEl = document.getElementById('sidebar-tree');
+      if (!treeEl) return;
+
+      treeEl.innerHTML = appState.sections
+        .map((sec) => {
+          const isExpanded = appState.activeSectionId === sec.id;
+          const subItemsHtml = sec.items
+            .map(
+              (item) => `
+              <div class="group flex items-center justify-between gap-1.5 py-1.5 px-2.5 rounded-lg hover:bg-[#0085B6]/10 transition text-xs">
+                <a
+                  href="#item-${item.id}"
+                  data-sec-id="${sec.id}"
+                  class="sidebar-item-link flex-1 min-w-0 flex items-baseline justify-between gap-2 text-[#1A242B]"
+                >
+                  <span class="font-medium truncate">${escapeHtml(item.labelZh)}</span>
+                  <span class="font-serifjp text-[11px] text-[#0085B6] shrink-0">${escapeHtml(item.labelJp)}</span>
+                </a>
+                <button
+                  type="button"
+                  data-delete-item="${sec.id}::${item.id}"
+                  title="删除该子导航条目"
+                  class="delete-item-btn opacity-70 hover:opacity-100 text-[#FF8A00] hover:bg-[#FF8A00]/15 rounded px-1.5 py-0.5 text-[11px] transition cursor-pointer"
+                >
+                  ×
+                </button>
+              </div>
+            `
+            )
+            .join('');
+
+          return `
+            <div class="rounded-xl border border-[#0085B6]/15 bg-white/75 overflow-hidden">
+              <div class="flex items-center justify-between px-3 py-2.5 bg-white hover:bg-[#EFF6F9] transition">
+                <button
+                  type="button"
+                  data-toggle-sec="${sec.id}"
+                  class="toggle-sec-btn flex-1 min-w-0 flex items-center justify-between gap-2 text-left cursor-pointer"
+                >
+                  <div class="min-w-0">
+                    <span class="font-display font-bold text-sm text-[#1A242B] block truncate">
+                      ${escapeHtml(sec.titleZh)}
+                    </span>
+                    <span class="font-serifjp text-[11px] text-[#0085B6] block truncate">
+                      ${escapeHtml(sec.titleJp)}
+                    </span>
+                  </div>
+                  <span class="text-xs text-[#536470] font-mono shrink-0">
+                    ${isExpanded ? '−' : '+'}
+                  </span>
+                </button>
+              </div>
+
+              <div
+                class="subnav-panel px-2 pb-2 pt-1 space-y-1 border-t border-[#0085B6]/10 bg-[#FAF7F2]/60 ${
+                  isExpanded ? 'block' : 'hidden'
+                }"
+              >
+                ${subItemsHtml}
+                <button
+                  type="button"
+                  data-add-item="${sec.id}"
+                  class="add-item-btn w-full mt-1.5 py-1.5 px-2.5 rounded-lg border border-dashed border-[#0085B6]/45 text-[#0085B6] hover:bg-[#0085B6]/10 text-xs font-medium transition cursor-pointer"
+                >
+                  + 在「${escapeHtml(sec.titleZh)}」下新增子导航
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      // Bind section expand/collapse
+      treeEl.querySelectorAll('.toggle-sec-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const secId = btn.getAttribute('data-toggle-sec');
+          appState.activeSectionId = appState.activeSectionId === secId ? null : secId;
+          renderSidebarTree();
+          savePersistedState();
+        });
+      });
+
+      // Bind sub-item jump & highlight section
+      treeEl.querySelectorAll('.sidebar-item-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          const secId = link.getAttribute('data-sec-id');
+          appState.activeSectionId = secId;
+          closeMobileDrawer();
+          savePersistedState();
+        });
+      });
+
+      // Bind add item
+      treeEl.querySelectorAll('.add-item-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const secId = btn.getAttribute('data-add-item');
+          addSubItemToSection(secId);
+        });
+      });
+
+      // Bind delete item
+      treeEl.querySelectorAll('.delete-item-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const [secId, itemId] = btn.getAttribute('data-delete-item').split('::');
+          deleteSubItemFromSection(secId, itemId);
+        });
+      });
+    }
+
+    function renderSections() {
+      const container = document.getElementById('sections-container');
+      if (!container) return;
+
+      container.innerHTML = appState.sections
+        .map((sec, sIdx) => {
+          const accentBorder =
+            sIdx % 2 === 0 ? 'border-l-4 border-l-[#0085B6]' : 'border-l-4 border-l-[#FF8A00]';
+
+          const cardsHtml = sec.items
+            .map(
+              (item, iIdx) => `
+              <article
+                id="item-${item.id}"
+                class="group relative rounded-xl bg-[#FAF7F2]/85 hover:bg-white border border-[#0085B6]/20 ${accentBorder} p-4 sm:p-5 transition shadow-2xs"
+              >
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex flex-wrap items-baseline gap-2">
+                    <h4
+                      class="font-display font-bold text-base sm:text-lg text-[#1A242B] fractured-text editable-node"
+                      data-sec-idx="${sIdx}"
+                      data-item-idx="${iIdx}"
+                      data-field="labelZh"
+                    >${escapeHtml(item.labelZh)}</h4>
+                    <span
+                      class="font-serifjp text-xs sm:text-sm text-[#0085B6] fractured-jp editable-node"
+                      data-sec-idx="${sIdx}"
+                      data-item-idx="${iIdx}"
+                      data-field="labelJp"
+                    >${escapeHtml(item.labelJp)}</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    data-del-card="${sec.id}::${item.id}"
+                    title="删除此条目"
+                    class="del-card-btn text-[11px] px-2 py-0.5 rounded-md text-[#536470] hover:text-white hover:bg-[#FF8A00] transition cursor-pointer"
+                  >
+                    删除
+                  </button>
+                </div>
+
+                <div
+                  class="mt-2.5 text-sm sm:text-base font-medium text-[#1A242B] leading-relaxed editable-node"
+                  data-sec-idx="${sIdx}"
+                  data-item-idx="${iIdx}"
+                  data-field="value"
+                >${escapeHtml(item.value)}</div>
+
+                <p
+                  class="mt-2 text-xs sm:text-sm text-[#536470] leading-relaxed editable-node"
+                  data-sec-idx="${sIdx}"
+                  data-item-idx="${iIdx}"
+                  data-field="note"
+                >${escapeHtml(item.note)}</p>
+              </article>
+            `
+            )
+            .join('');
+
+          return `
+            <section id="${sec.id}" class="postcard-frame postcard-corner-accent rounded-2xl p-6 sm:p-8">
+              <div class="flex flex-wrap items-end justify-between gap-4 pb-5 border-b border-[#0085B6]/15">
+                <div>
+                  <p class="font-editorial italic text-xs sm:text-sm text-[#0085B6]">
+                    Chapter 0${sIdx + 1} • ${escapeHtml(sec.titleJp)}
+                  </p>
+                  <h3 class="mt-0.5 flex flex-wrap items-baseline gap-2.5">
+                    <span
+                      class="font-display text-2xl sm:text-3xl font-bold text-[#1A242B] fractured-text editable-sec-node"
+                      data-sec-idx="${sIdx}"
+                      data-field="titleZh"
+                    >${escapeHtml(sec.titleZh)}</span>
+                    <span
+                      class="font-serifjp text-base sm:text-lg text-[#FF8A00] fractured-jp editable-sec-node"
+                      data-sec-idx="${sIdx}"
+                      data-field="titleJp"
+                    >${escapeHtml(sec.titleJp)}</span>
+                  </h3>
+                  <p
+                    class="mt-1.5 text-xs sm:text-sm text-[#536470] editable-sec-node"
+                    data-sec-idx="${sIdx}"
+                    data-field="subtitle"
+                  >${escapeHtml(sec.subtitle)}</p>
+                </div>
+
+                <button
+                  type="button"
+                  data-sec-add="${sec.id}"
+                  class="sec-add-btn px-3.5 py-2 rounded-xl bg-[#FF8A00]/12 hover:bg-[#FF8A00]/22 text-[#d97300] border border-[#FF8A00]/35 text-xs sm:text-sm font-medium transition cursor-pointer"
+                >
+                  + 添加条目
+                </button>
+              </div>
+
+              <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                ${cardsHtml}
+              </div>
+            </section>
+          `;
+        })
+        .join('');
+
+      // Bind section add buttons
+      container.querySelectorAll('.sec-add-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          addSubItemToSection(btn.getAttribute('data-sec-add'));
+        });
+      });
+
+      // Bind card delete buttons
+      container.querySelectorAll('.del-card-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [secId, itemId] = btn.getAttribute('data-del-card').split('::');
+          deleteSubItemFromSection(secId, itemId);
+        });
+      });
+
+      // Bind inline edits for item fields
+      container.querySelectorAll('.editable-node').forEach((el) => {
+        el.addEventListener('input', () => {
+          const sIdx = Number(el.getAttribute('data-sec-idx'));
+          const iIdx = Number(el.getAttribute('data-item-idx'));
+          const field = el.getAttribute('data-field');
+          const targetItem = appState.sections[sIdx]?.items?.[iIdx];
+          if (targetItem) {
+            targetItem[field] = el.textContent;
+            if (field === 'labelZh' || field === 'labelJp') {
+              renderSidebarTree();
+            }
+            savePersistedState();
+          }
+        });
+      });
+
+      // Bind inline edits for section header fields
+      container.querySelectorAll('.editable-sec-node').forEach((el) => {
+        el.addEventListener('input', () => {
+          const sIdx = Number(el.getAttribute('data-sec-idx'));
+          const field = el.getAttribute('data-field');
+          if (appState.sections[sIdx]) {
+            appState.sections[sIdx][field] = el.textContent;
+            if (field === 'titleZh' || field === 'titleJp') {
+              renderSidebarTree();
+            }
+            savePersistedState();
+          }
+        });
+      });
+
+      syncEditModeAttributes();
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      if (!grid) return;
+
+      const fallbackCover = appState.cover.imageDataUrl || generateSunsetCoverDataUrl();
+
+      grid.innerHTML = appState.gallery
+        .map((card, idx) => {
+          const displayImg = card.imageDataUrl || fallbackCover;
+          return `
+            <div class="postcard-frame rounded-xl p-4 sm:p-5 flex flex-col justify-between bg-white">
+              <div>
+                <div class="relative aspect-[4/3] w-full rounded-lg overflow-hidden bg-[#EFF6F9] border border-[#0085B6]/20">
+                  <img
+                    src="${displayImg}"
+                    alt="${escapeHtml(card.titleZh)}"
+                    class="w-full h-full object-cover"
+                  />
+                  <label
+                    class="absolute bottom-2.5 right-2.5 px-3 py-1.5 rounded-full bg-black/60 hover:bg-black/75 text-white text-xs backdrop-blur-xs cursor-pointer transition"
+                  >
+                    导入图片
+                    <input
+                      type="file"
+                      accept="image/*"
+                      data-gallery-idx="${idx}"
+                      class="gallery-file-input hidden"
+                    />
+                  </label>
+                </div>
+
+                <div class="mt-4 flex items-start justify-between gap-2">
+                  <div>
+                    <div class="flex flex-wrap items-baseline gap-2">
+                      <h4
+                        class="font-display font-bold text-base sm:text-lg text-[#1A242B] fractured-text gallery-text-edit"
+                        data-gallery-idx="${idx}"
+                        data-gfield="titleZh"
+                      >${escapeHtml(card.titleZh)}</h4>
+                      <span
+                        class="font-serifjp text-xs sm:text-sm text-[#0085B6] fractured-jp gallery-text-edit"
+                        data-gallery-idx="${idx}"
+                        data-gfield="titleJp"
+                      >${escapeHtml(card.titleJp)}</span>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    data-del-gallery="${card.id}"
+                    class="del-gallery-btn text-xs text-[#FF8A00] hover:underline shrink-0 cursor-pointer"
+                  >
+                    移除
+                  </button>
+                </div>
+
+                <p
+                  class="mt-2 text-xs sm:text-sm text-[#536470] leading-relaxed gallery-text-edit"
+                  data-gallery-idx="${idx}"
+                  data-gfield="caption"
+                >${escapeHtml(card.caption)}</p>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      grid.querySelectorAll('.gallery-file-input').forEach((input) => {
+        input.addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          const idx = Number(input.getAttribute('data-gallery-idx'));
+          if (!file || !appState.gallery[idx]) return;
+          readFileAsDataUrl(file, (dataUrl) => {
+            appState.gallery[idx].imageDataUrl = dataUrl;
+            renderGallery();
+            savePersistedState();
+            showToast('明信片图片已导入并保存');
+          });
+        });
+      });
+
+      grid.querySelectorAll('.gallery-text-edit').forEach((el) => {
+        el.addEventListener('input', () => {
+          const idx = Number(el.getAttribute('data-gallery-idx'));
+          const field = el.getAttribute('data-gfield');
+          if (appState.gallery[idx]) {
+            appState.gallery[idx][field] = el.textContent;
+            savePersistedState();
+          }
+        });
+      });
+
+      grid.querySelectorAll('.del-gallery-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-del-gallery');
+          if (appState.gallery.length <= 1) {
+            showToast('至少保留一张明信片栏');
+            return;
+          }
+          appState.gallery = appState.gallery.filter((c) => c.id !== id);
+          renderGallery();
+          savePersistedState();
+          showToast('已移除明信片栏');
+        });
+      });
+
+      syncEditModeAttributes();
+    }
+
+    /**
+     * =========================================================================
+     * 6. SUB-NAVIGATION ADD / DELETE & EDIT MODE CONTROLS
+     * =========================================================================
+     */
+    function addSubItemToSection(secId) {
+      const sec = appState.sections.find((s) => s.id === secId);
+      if (!sec) return;
+      const newLabelZh = '新条目';
+      const newItem = {
+        id: `item-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        labelZh: newLabelZh,
+        labelJp: inferJpLabel(newLabelZh),
+        value: '点击此处输入内容',
+        note: '补充细节、记忆或备注说明'
+      };
+      sec.items.push(newItem);
+      appState.activeSectionId = secId;
+      renderSidebarTree();
+      renderSections();
+      savePersistedState();
+      showToast(`已在「${sec.titleZh}」下新增条目`);
+    }
+
+    function deleteSubItemFromSection(secId, itemId) {
+      const sec = appState.sections.find((s) => s.id === secId);
+      if (!sec) return;
+      if (sec.items.length <= 1) {
+        showToast('每个分类至少保留 1 条子导航');
+        return;
+      }
+      sec.items = sec.items.filter((it) => it.id !== itemId);
+      renderSidebarTree();
+      renderSections();
+      savePersistedState();
+      showToast('已删除该条目');
+    }
+
+    function setEditMode(enabled) {
+      appState.editMode = Boolean(enabled);
+      syncEditModeAttributes();
+      savePersistedState();
+      showToast(appState.editMode ? '已开启自由编辑：直接点击文字即可修改' : '已退出高亮编辑框');
+    }
+
+    function syncEditModeAttributes() {
+      const active = appState.editMode;
+      const labelEl = document.getElementById('edit-mode-label');
+      if (labelEl) {
+        labelEl.textContent = active ? '完成编辑 ✓' : '开启自由编辑';
+      }
+
+      const editableEls = document.querySelectorAll(
+        '.editable-field, .editable-node, .editable-sec-node, .gallery-text-edit'
+      );
+      editableEls.forEach((el) => {
+        el.setAttribute('contenteditable', 'true');
+        if (active) {
+          el.classList.add(
+            'outline-1',
+            'outline-dashed',
+            'outline-[#FF8A00]',
+            'rounded-md',
+            'px-1',
+            '-mx-1',
+            'bg-[#FF8A00]/8'
+          );
+        } else {
+          el.classList.remove(
+            'outline-1',
+            'outline-dashed',
+            'outline-[#FF8A00]',
+            'rounded-md',
+            'px-1',
+            '-mx-1',
+            'bg-[#FF8A00]/8'
+          );
+        }
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 7. FILE IMPORT (COVER, AVATAR, GALLERY, MUSIC) & AUDIO PLAYER
+     * =========================================================================
+     */
+    function readFileAsDataUrl(file, callback) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === 'string') {
+          callback(reader.result);
+        }
+      };
+      reader.onerror = () => showToast('文件读取失败，请重试');
+      reader.readAsDataURL(file);
+    }
+
+    function setupFileAndAudioListeners() {
+      // Cover image upload
+      document.getElementById('cover-upload-input')?.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        readFileAsDataUrl(file, (dataUrl) => {
+          appState.cover.imageDataUrl = dataUrl;
+          renderCoverAndStaticFields();
+          renderGallery();
+          savePersistedState();
+          showToast('封面图片已导入并持久化保存');
+        });
+      });
+
+      // Avatar image upload
+      document.getElementById('avatar-upload-input')?.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        readFileAsDataUrl(file, (dataUrl) => {
+          appState.avatarDataUrl = dataUrl;
+          renderCoverAndStaticFields();
+          savePersistedState();
+          showToast('头像已更换并持久化保存');
+        });
+      });
+
+      // Music file upload
+      const audioEl = document.getElementById('bgm-audio');
+      const playBtn = document.getElementById('play-pause-btn');
+      const scrubber = document.getElementById('audio-scrubber');
+      const curTimeEl = document.getElementById('audio-current-time');
+      const durTimeEl = document.getElementById('audio-duration');
+
+      document.getElementById('music-upload-input')?.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        readFileAsDataUrl(file, (dataUrl) => {
+          const cleanName = file.name.replace(/\.[^/.]+$/, '');
+          appState.audio = {
+            trackName: cleanName,
+            dataUrl
+          };
+          renderCoverAndStaticFields();
+          savePersistedState();
+          if (audioEl) {
+            audioEl.src = dataUrl;
+            audioEl.play().then(() => {
+              if (playBtn) playBtn.textContent = '❚❚';
+            }).catch(() => {});
+          }
+          showToast(`已导入音乐：${cleanName}`);
+        });
+      });
+
+      playBtn?.addEventListener('click', () => {
+        if (!audioEl || !appState.audio?.dataUrl) {
+          showToast('请先点击「导入音乐」选择音频文件');
+          return;
+        }
+        if (audioEl.paused) {
+          audioEl.play().then(() => {
+            playBtn.textContent = '❚❚';
+          }).catch(() => showToast('无法播放该音频格式'));
+        } else {
+          audioEl.pause();
+          playBtn.textContent = '▶';
+        }
+      });
+
+      const fmtSec = (sec) => {
+        if (!Number.isFinite(sec) || sec < 0) return '00:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      };
+
+      audioEl?.addEventListener('loadedmetadata', () => {
+        if (durTimeEl) durTimeEl.textContent = fmtSec(audioEl.duration);
+        if (scrubber) scrubber.max = String(Math.floor(audioEl.duration || 100));
+      });
+
+      audioEl?.addEventListener('timeupdate', () => {
+        if (curTimeEl) curTimeEl.textContent = fmtSec(audioEl.currentTime);
+        if (scrubber && !scrubber.dragging) {
+          scrubber.value = String(Math.floor(audioEl.currentTime || 0));
+        }
+      });
+
+      audioEl?.addEventListener('ended', () => {
+        if (playBtn) playBtn.textContent = '▶';
+      });
+
+      scrubber?.addEventListener('input', () => {
+        if (audioEl) {
+          audioEl.currentTime = Number(scrubber.value);
+        }
+      });
+
+      // Global static editable fields input persistence
+      document.querySelectorAll('.editable-field[data-path]').forEach((el) => {
+        el.addEventListener('input', () => {
+          const path = el.getAttribute('data-path');
+          setByPath(appState, path, el.textContent);
+          if (path === 'profile.name' || path === 'profile.occupation') {
+            renderSidebarTree();
+          }
+          savePersistedState();
+        });
+      });
+
+      // Edit mode toggles
+      document.getElementById('edit-mode-toggle')?.addEventListener('click', () => {
+        setEditMode(!appState.editMode);
+      });
+      document.getElementById('quick-edit-sidebar-btn')?.addEventListener('click', () => {
+        setEditMode(!appState.editMode);
+      });
+
+      // Add gallery postcard
+      document.getElementById('add-gallery-card-btn')?.addEventListener('click', () => {
+        appState.gallery.push({
+          id: `g-${Date.now()}`,
+          titleZh: '新夕阳明信片',
+          titleJp: '新しい夕景カード',
+          caption: '点击导入图片并编辑这段明信片随笔。',
+          imageDataUrl: null
+        });
+        renderGallery();
+        savePersistedState();
+        showToast('已新增一张明信片栏');
+      });
+
+      // Mobile drawer controls
+      const sidebar = document.getElementById('sidebar-nav');
+      const backdrop = document.getElementById('mobile-backdrop');
+
+      const openDrawer = () => {
+        sidebar?.classList.remove('-translate-x-full');
+        backdrop?.classList.remove('hidden');
+      };
+      window.closeMobileDrawer = () => {
+        sidebar?.classList.add('-translate-x-full');
+        backdrop?.classList.add('hidden');
+      };
+
+      document.getElementById('mobile-drawer-btn')?.addEventListener('click', openDrawer);
+      document.getElementById('close-drawer-btn')?.addEventListener('click', window.closeMobileDrawer);
+      backdrop?.addEventListener('click', window.closeMobileDrawer);
+
+      // Reset modal controls
+      const resetModal = document.getElementById('reset-modal');
+      document.getElementById('open-reset-modal-btn')?.addEventListener('click', () => {
+        resetModal?.classList.remove('hidden');
+        resetModal?.classList.add('flex');
+      });
+      document.getElementById('cancel-reset-btn')?.addEventListener('click', () => {
+        resetModal?.classList.add('hidden');
+        resetModal?.classList.remove('flex');
+      });
+      document.getElementById('confirm-reset-btn')?.addEventListener('click', async () => {
+        appState = structuredClone(DEFAULT_STATE);
+        await clearPersistedState();
+        await savePersistedState();
+        renderAll();
+        resetModal?.classList.add('hidden');
+        resetModal?.classList.remove('flex');
+        showToast('已恢复默认夕阳档案');
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 8. INITIALIZATION
+     * =========================================================================
+     */
+    window.addEventListener('DOMContentLoaded', async () => {
+      await openAtelierDB();
+      const saved = await loadPersistedState();
+      if (saved && typeof saved === 'object') {
+        appState = {
+          ...structuredClone(DEFAULT_STATE),
+          ...saved,
+          cover: { ...structuredClone(DEFAULT_STATE.cover), ...(saved.cover || {}) },
+          journal: { ...structuredClone(DEFAULT_STATE.journal), ...(saved.journal || {}) },
+          audio: { ...structuredClone(DEFAULT_STATE.audio), ...(saved.audio || {}) },
+          sections: Array.isArray(saved.sections) && saved.sections.length
+            ? saved.sections
+            : structuredClone(DEFAULT_STATE.sections),
+          gallery: Array.isArray(saved.gallery) && saved.gallery.length
+            ? saved.gallery
+            : structuredClone(DEFAULT_STATE.gallery)
+        };
+      } else {
+        await savePersistedState();
+      }
+
+      setupFileAndAudioListeners();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
